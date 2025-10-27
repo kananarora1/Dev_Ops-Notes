@@ -1,0 +1,179 @@
+Class 1 - Microservices Introduction
+
+1. Understanding Microservices
+
+A microservice represents an autonomous, compact service focused on executing a single task while interacting with other services through network protocols. Being part of a broader application, it maintains loose coupling, enabling independent evolution.
+
+Core Properties:
+- Focused Responsibility: Every microservice handles one specific function effectively
+- Standalone Deployment: Updates or deployments occur without impacting other services
+- Separate Data Storage (Polyglot Persistence): Individual databases for each microservice
+- Flexible Technology Stack: Freedom to choose different languages, frameworks, or databases per service
+- Distributed Governance: Teams independently manage their respective services
+
+Practical Scenario:
+An online shopping platform might include microservices such as:
+- User Management Service: Manages registration and authentication
+- Catalog Service: Maintains product information
+- Purchase Service: Processes orders and payments
+- Alert Service: Dispatches emails and text messages
+
+2. Building Blocks of Microservice Architecture
+
+Overview of components in a microservice ecosystem:
+
+A. Core Service Elements
+
+API Layer / Gateway
+- Serves as the client entry point
+- Manages routing, authentication, and rate limiting
+- Tools: Kong, NGINX, AWS API Gateway
+
+Business Logic Layer (Service)
+- Houses the main functionality of the service
+- Example: Purchase Service computes total cost and validates inventory
+
+Database Layer
+- Individual database management per microservice
+- Example: Purchase Service uses PostgreSQL while Catalog Service uses MongoDB
+
+Service Registry / Discovery
+- Maintains records of active services and their locations
+- Essential for dynamic environments with scaling capabilities
+- Tools: Eureka, Consul, etcd
+
+Messaging / Event Bus
+- Facilitates asynchronous inter-service communication
+- Tools: Kafka, RabbitMQ
+
+Configuration Service
+- Provides centralized configuration management for all services
+- Tools: Spring Cloud Config, Consul KV Store
+
+B. Infrastructure Components
+
+Load Balancer
+- Distributes incoming requests among multiple service instances
+- Tools: NGINX, HAProxy
+
+Monitoring & Logging
+- Critical for observability in distributed systems
+- Tools: Prometheus, Grafana, ELK Stack (Elasticsearch, Logstash, Kibana)
+
+Security
+- Handles authentication and authorization
+- Methods: API Key, JWT, OAuth2, mTLS for inter-service authentication
+
+Circuit Breaker / Resilience
+- Stops cascading failures across microservices
+- Tool: Netflix Hystrix
+
+Caching
+- Minimizes database load
+- Tools: Redis, Memcached
+
+3. Inter-Service Communication
+
+Microservices communicate using two primary approaches: Synchronous and Asynchronous.
+
+A. Synchronous Communication
+
+Request-Response pattern, typically over HTTP/HTTPS (REST, gRPC)
+Advantages: Straightforward, immediate feedback, simpler debugging
+Disadvantages: Creates tight coupling, delays cascade through the system
+
+Scenario:
+User Management Service queries Purchase Service for order history via REST API
+GET /orders?userId=123
+
+B. Asynchronous Communication
+
+Event-driven or message-based pattern
+Services emit events while others subscribe to them
+Advantages: Loose coupling, better scalability, improved resilience
+Disadvantages: Increased complexity in failure tracking, eventual consistency
+
+Scenario:
+Purchase Service publishes OrderCreated event to Kafka
+Alert Service consumes the event and sends notification
+{  "event": "OrderCreated",  "orderId": 123,  "userId": 456}
+
+4. Essential Microservice Concepts
+
+A. Service Coupling
+
+Tight Coupling: Heavy interdependence between services (undesirable in microservices)
+Loose Coupling: Services operate independently (recommended approach)
+
+B. Data Management
+
+Database per Service: Each microservice controls its own data
+Eventual Consistency: Cross-service data may not synchronize instantly
+CQRS (Command Query Responsibility Segregation): Separate models for reading and writing operations
+
+C. API Design
+
+REST: Standard HTTP methods (GET, POST, PUT, DELETE)
+gRPC: High-performance communication using Protocol Buffers
+GraphQL: Clients specify exact data requirements
+
+D. Observability
+
+Logging: Centralized log aggregation (ELK)
+Monitoring: Resource metrics (CPU, memory, request rate) via Prometheus/Grafana
+Tracing: Distributed tracing for request flow analysis (Jaeger, Zipkin)
+
+E. Deployment Patterns
+
+Containerization: Docker for packaging services
+Orchestration: Kubernetes for container management
+CI/CD Pipelines: Automated testing, building, and deployment (Jenkins, GitHub Actions)
+
+F. Resilience Patterns
+
+Circuit Breaker: Halts calls to failing services to prevent overload
+Retry: Reattempts failed requests with exponential backoff
+Bulkhead: Isolates services to prevent cascade failures
+
+5. Microservices vs Monolithic Architecture
+
+Feature          | Monolith                    | Microservices
+Size             | Single large deployable     | Multiple small deployable services
+Scalability      | Scale entire application    | Scale individual services
+Coupling         | Tight                       | Loose
+Technology       | Limited flexibility         | High flexibility (polyglot)
+Fault Isolation  | Poor                        | Good
+Deployment       | Slower, coordinated         | Faster, independent
+
+6. Practical Microservice Architecture Example
+
+Scenario: Online Shopping Platform
+
+[Client]
+   |
+   v
+[API Gateway]
+   |--------> [User Management Service] ---> UserDB
+   |--------> [Catalog Service] ---> CatalogDB
+   |--------> [Purchase Service] ---> PurchaseDB
+   |--------> [Payment Service] ---> PaymentDB
+   |--------> [Alert Service] ---> (Kafka/RabbitMQ)
+
+Flow:
+- Client sends request to API Gateway
+- API Gateway routes to appropriate service
+- Services communicate synchronously via REST or asynchronously via events
+- Each service maintains its own database for autonomy
+- Centralized logging and monitoring provide observability
+
+7. Foundation for DevOps & Cloud
+
+Prerequisites for working with microservices in DevOps/cloud:
+- Version Control: Git/GitHub
+- Containers: Docker (build, run, push images)
+- Orchestration: Kubernetes (pods, deployments, services)
+- CI/CD Pipelines: GitHub Actions, Jenkins
+- Cloud Fundamentals: AWS/Azure/GCP (compute, storage, networking)
+- Monitoring & Logging: Prometheus, Grafana, ELK
+- Networking Concepts: Load balancing, DNS, service discovery, HTTP/gRPC
+- Messaging Systems: Kafka, RabbitMQ, SQS
