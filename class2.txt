@@ -1,0 +1,85 @@
+Class 2 - DevOps Introduction
+
+1. DevOps Overview
+
+What is DevOps?
+DevOps = Development + Operations
+A combination of practices, tools, and cultural philosophy
+Objective: Accelerate and improve software delivery reliability
+
+Bridges the gap between Development and Operations teams
+Enhances collaboration and automation across the pipeline
+
+2. DevOps Challenges
+
+Primary challenge: Organizational culture transformation
+Teams often resist adopting new workflows
+Requires a shift in mindset and collaborative approach
+
+3. Core DevOps Concepts
+
+DevOps Philosophy
+Eliminates silos separating development and operations teams
+Promotes automation and shared ownership across all teams
+
+Shift Left Approach
+Testing and security are introduced early in the development cycle
+Enables early detection of bugs and vulnerabilities
+Lowers the cost and effort required for fixing issues later
+
+4. Security Testing in DevOps
+
+Types of Security Testing
+
+SAST (Static Application Security Testing)
+- Analyzes source code directly
+- No code execution required
+
+DAST (Dynamic Application Security Testing)
+- Tests the running application
+- Identifies runtime vulnerabilities
+
+SCA (Software Composition Analysis)
+- Scans third-party libraries and dependencies
+- Detects known security vulnerabilities
+
+Code Vulnerability Example
+SQL injection remains a common security flaw
+Using Statement in Java can expose injection vulnerabilities
+PreparedStatement helps prevent SQL injection through safe input handling
+
+5. Continuous Integration (CI)
+
+CI Pipeline Stages:
+- Code checkout from repository
+- Dependency installation
+- Linting for code quality
+- Application build
+- Unit test execution
+- Security checks (SAST + SCA)
+- Artifact creation (Docker images / binaries)
+- Staging environment deployment
+
+6. Continuous Deployment (CD)
+
+Following successful CI:
+- Deployment becomes automated
+- Manual intervention only on failures
+- Enables fast and frequent releases
+
+7. Communication and Coordination in DevOps
+
+API Gateway
+- Acts as a unified entry point for client requests
+- Manages routing, authentication, and rate limiting
+
+Microservices Communication
+- Synchronous: Real-time, blocking communication
+- Asynchronous: Non-blocking, event-driven communication
+- Message brokers: RabbitMQ, Kafka commonly used
+
+8. Summary
+
+DevOps unifies development, operations, testing, and security
+Improves team collaboration, automation, and delivery speed
+Results in increased efficiency and software reliability
