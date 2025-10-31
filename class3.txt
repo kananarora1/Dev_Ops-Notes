@@ -1,0 +1,91 @@
+Class 3 - Linux Refresher
+
+CI/CD Fundamentals
+
+What is CI/CD?
+
+CI/CD refers to Continuous Integration and Continuous Deployment
+A contemporary software development methodology automating build, test, and deployment processes
+Goal: Integrate code changes frequently and deploy reliably with minimal manual effort
+
+Continuous Integration (CI)
+
+CI ensures automatic validation of every code change
+
+CI Workflow:
+
+Code is pushed to a version control repository
+An automated pipeline gets triggered
+
+CI Stages:
+
+Linting
+- Validates code quality and syntax
+- Catches issues early before the build phase
+
+Build
+- Downloads required dependencies
+- Compiles and packages the application
+
+Unit Testing
+- Tests individual application components
+- Uses mocking to simulate external dependencies
+
+Security Checks:
+- SCA (Software Composition Analysis): Identifies vulnerabilities in third-party libraries
+- SAST (Static Application Security Testing): Examines source code for security issues without execution
+
+CI Artifacts
+
+Artifacts are outputs produced during the build process
+They get stored and reused during deployment
+
+Artifact Examples:
+- JAR, WAR files
+- Executables (.exe)
+- Gems
+- Docker images
+
+Artifacts maintain consistency between CI and CD stages
+
+Containers and Docker
+
+Dockerization
+
+Docker bundles an application with its dependencies into containers
+Ensures the application runs consistently across different environments
+
+Docker Images
+- Static, immutable artifacts
+- Built using a base image with additional layers
+- Layer caching speeds up builds
+
+Pushing Docker Images
+- Docker images are pushed to an artifact repository
+- Enables version control, sharing, and reuse across environments
+
+Continuous Deployment (CD)
+
+CD automates application releases after CI completes
+
+Deployment Pipeline:
+- Starts from stored artifacts
+- Can be a separate pipeline or an extension of CI
+- Reduces manual intervention and release delays
+
+System Integration Testing (SIT):
+- First environment where the complete application is deployed
+- Tests interaction between different system components
+- Validates end-to-end functionality
+
+IP Addressing in Deployment
+
+Public IP:
+- Temporarily assigned to instances
+- Changes when an instance stops or restarts
+- Not suitable for production environments
+
+Elastic IP:
+- Fixed IP address
+- Remains unchanged across restarts
+- Appropriate for production deployments needing stable endpoints
