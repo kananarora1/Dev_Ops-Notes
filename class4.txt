@@ -1,0 +1,133 @@
+Class 4 - Introduction to Shell Scripting
+
+Basic Shell Commands
+
+mkdir test
+Creates a new directory named test
+
+cd test/
+Changes the current directory to test
+
+echo "Learning in scaler" > scaler.txt
+This command:
+- Outputs the text "Learning in scaler"
+- Redirects it (>) into a file named scaler.txt
+- Creates the file if it doesn't exist
+- Overwrites the file if it already exists
+The test folder now contains one file: scaler.txt
+
+Moving to Parent Directory
+
+cd ..
+Moves one level up - exits the test directory
+
+Listing Files
+
+ls -a
+Displays all files including hidden ones (-a shows files starting with .)
+
+Removing Directories
+
+rmdir test
+This fails because:
+rmdir can only remove empty directories
+Output:
+rmdir: failed to remove 'test': Directory not empty
+
+Force Deletion
+
+rm -rf test
+Explanation:
+Flag    Description
+-r      recursive (deletes files/folders inside)
+-f      force delete without confirmation prompt
+Deletes the test folder along with scaler.txt inside it
+
+Redirection Operators
+
+Operator  Meaning              Effect on existing file
+>         Redirect + Overwrite Deletes old content
+>>        Redirect + Append    Preserves old content
+
+Find Command Examples
+
+find . -name "*.txt"
+Part      Meaning
+find      Searches for files or directories
+.         Search in the current directory (and all subdirectories)
+-name     Match by filename
+"*.txt"   Look for files ending with .txt
+
+find . -type f -size +50M
+Component   Meaning
+find        Search for files or directories
+.           Start searching from current directory (and subdirectories)
+-type f     Only look for files (not folders)
+-size +50M  Return files larger than 50 megabytes
+
+CHMOD - File Permissions
+
+Permission  Symbol  Value
+Read        r       4
+Write       w       2
+Execute     x       1
+
+Common Permission Settings:
+Command         Meaning              Owner   Group   Others
+chmod 777 file  Full access (unsafe) rwx     rwx     rwx
+chmod 755 file  Common for scripts   rwx     r-x     r-x
+chmod 700 file  Private              rwx     ---     ---
+chmod 644 file  Documents/web files  rw-     r--     r--
+chmod 600 key   SSH private key      rw-     ---     ---
+
+Symbolic Permission Changes:
+Command               Meaning
+chmod u+x file        Add execute for user
+chmod g-w file        Remove write from group
+chmod o+r file        Add read for others
+chmod a+x script.sh   Add execute for all
+chmod u=rwx,g=rx,o=r  Set exact permissions
+
+VI Editor Commands
+
+Insert mode      -> i
+Command mode     -> Esc
+Save & quit      -> :wq
+Quit without save-> :q!
+Delete line      -> dd
+Undo             -> u
+Copy line        -> yy
+Paste            -> p
+Search           -> /word
+
+Navigation:
+First line       -> gg or 1G
+Last line        -> G
+Go to line N     -> :N
+Line start       -> 0
+Line end         -> $
+
+Practical Example:
+
+vi helloworld.txt
+Creates a file
+
+./helloworld.txt
+zsh: permission denied: ./helloworld.txt
+Attempts to execute but lacks permission
+
+ls -lt
+total 8
+-rw-r--r--  1 user  staff  49 Nov 23 01:40 helloworld.txt
+Checks the permissions
+
+sh helloworld.txt
+halooo
+Runs as a shell script
+
+chmod 700 helloworld.txt
+Changes the permission to make it executable
+
+./helloworld.txt
+halooo
+Now executes successfully
