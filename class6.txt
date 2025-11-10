@@ -1,0 +1,63 @@
+Class 6 - Introduction to Docker
+
+Docker & Containerization Notes
+
+Docker = open platform for:
+- Building applications
+- Shipping applications
+- Running applications
+Separates applications from infrastructure
+
+Containers
+- Package application + dependencies together
+- Run consistently everywhere
+- Lightweight design
+- Utilize host OS kernel
+
+Running Containers
+docker run -> starts a new container
+docker run -it ubuntu bash -> terminal access to Ubuntu container
+
+Working with Existing Containers
+docker exec -> run commands in a running container
+docker exec -it <container_id> bash
+
+Inspecting Containers
+docker ps -> lists running containers
+docker container inspect <container_id> -> shows details + IP address
+
+Docker Images
+- Images = templates for containers
+- Container = running image instance
+
+docker images -> lists available images
+docker commit -> creates new image from container
+
+Docker Hub
+- Repository for Docker images
+docker push <image>
+- Image names must start with username
+
+Networking
+- Containers have IP addresses
+- Use inspect to find container IP
+- Use curl to communicate between containers
+
+Dockerfile
+- Used to build custom images
+- Each instruction = new layer
+- Layers enable caching for faster builds
+
+Detached Mode
+docker run -d
+- Runs container in background
+
+Why Docker?
+- More efficient than virtual machines
+- No full OS overhead
+- Fast startup and portable
+
+Conclusion
+Docker simplifies development workflows
+Improves consistency across environments
+Foundation for modern deployment practices
